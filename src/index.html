@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <title>HydroService</title>
+  <base href="/">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="HydroService – Pulizie ad alta pressione professionali a Treviso, Venezia e Pordenone.">
+  <meta name="theme-color" content="#0ea5e9">
+  
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Font moderno -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <app-root></app-root>
+
+  <!-- Script per attivare la riga blu nella navbar in base alla sezione visibile -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const sections = document.querySelectorAll("section[id]");
+      const navLinks = document.querySelectorAll(".nav-link");
+
+      const observer = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            const id = entry.target.getAttribute("id");
+            const link = document.querySelector(`.nav-link[href="#${id}"]`);
+            if (entry.isIntersecting) {
+              navLinks.forEach(l => l.classList.remove("active-nav"));
+              if (link) link.classList.add("active-nav");
+            }
+          });
+        },
+        { threshold: 0.6 }
+      );
+
+      sections.forEach(section => observer.observe(section));
+    });
+  </script>
+
+  <!-- Stile base per la riga blu sotto la voce attiva -->
+  <style>
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background-color: transparent;
+      transition: background-color 0.3s ease-in-out;
+    }
+
+    .nav-link.active-nav::after {
+      background-color: #0ea5e9; /* sky-500 */
+    }
+  </style>
+</body>
+</html>

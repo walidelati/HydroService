@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------ SFONDO ANIMATO (HOME) ------------------ */
+.animated-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 20% 30%, #bae6fd60 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 70%, #38bdf850 0%, transparent 60%);
+  animation: backgroundMove 25s ease-in-out infinite alternate;
+  z-index: 0;
+  pointer-events: none;
+}
+
+@keyframes backgroundMove {
+  0% {
+    background-position: 20% 30%, 80% 70%;
+  }
+  50% {
+    background-position: 25% 40%, 70% 60%;
+  }
+  100% {
+    background-position: 30% 50%, 60% 50%;
+  }
+}
+
+/* ------------------ SEZIONI CON TRANSIZIONE ------------------ */
+section {
+  @apply transition-all duration-700 ease-in-out;
+}
+
+/* ------------------ NAV-LINK CON INDICATORE ATTIVO ------------------ */
+.nav-link {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 6px;
+  text-align: center;
+  font-family: 'Inter', sans-serif;
+}
+
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: auto;
+  bottom: 0;
+  height: 4px;
+  width: 0;
+  background-color: white; /* sky-500 */
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active-nav::after {
+  width: 60%;
+}
+
+/* ------------------ CARD SFONDO AZZURRO (INFO / SERVIZI) ------------------ */
+.card-azzurra {
+  @apply rounded-2xl p-8 shadow-xl hover:scale-[1.02] transition-transform duration-300;
+  background: linear-gradient(135deg, #e0f7ff 0%, #f0fbff 100%);
+}
+
+.card-azzurra-alt {
+  @apply rounded-2xl p-8 shadow-xl hover:scale-[1.02] transition-transform duration-300;
+  background: linear-gradient(45deg, #e0f7ff 0%, #f0fbff 100%);
+}
