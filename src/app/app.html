@@ -4,22 +4,37 @@
 
     <!-- LOGO -->
     <a href="#home" class="text-2xl font-extrabold tracking-tight text-white">
-  HydroService
-</a>
+      HydroService
+    </a>
 
+    <!-- MENU DESKTOP -->
+    <ul class="hidden sm:flex gap-8 font-medium text-white text-base">
+      <li><a href="#home" class="nav-link hover:text-blue-200 transition">Home</a></li>
+      <li><a href="#info" class="nav-link hover:text-blue-200 transition">Chi siamo</a></li>
+      <li><a href="#servizi" class="nav-link hover:text-blue-200 transition">Servizi</a></li>
+      <li><a href="#contatti" class="nav-link hover:text-blue-200 transition">Contatti</a></li>
+      <li><a href="#galleria" class="nav-link hover:text-blue-200 transition">Galleria</a></li>
+    </ul>
 
-
-    <!-- MENU -->
-    <ul class="flex gap-8 font-medium text-white text-base">
-  <li><a href="#home" class="nav-link hover:text-blue-200 transition" data-section="home">Home</a></li>
-  <li><a href="#info" class="nav-link hover:text-blue-200 transition" data-section="info">Chi siamo</a></li>
-  <li><a href="#servizi" class="nav-link hover:text-blue-200 transition" data-section="servizi">Servizi</a></li>
-  <li><a href="#contatti" class="nav-link hover:text-blue-200 transition" data-section="contatti">Contatti</a></li>
-</ul>
-
+    <!-- ICONA HAMBURGER MOBILE -->
+    <button id="menu-toggle" class="sm:hidden text-3xl text-white focus:outline-none">
+      ☰
+    </button>
 
   </div>
 </nav>
+
+<!-- MENU MOBILE A COMPARSA -->
+<div id="mobile-menu" class="sm:hidden fixed top-0 left-0 w-full h-full bg-sky-900 text-white flex flex-col items-center justify-center gap-8 text-xl z-50 hidden">
+  <button id="menu-close" class="absolute top-4 right-6 text-3xl">
+    ✕
+  </button>
+  <a href="#home" class="nav-link" onclick="closeMenu()">Home</a>
+  <a href="#info" class="nav-link" onclick="closeMenu()">Chi siamo</a>
+  <a href="#servizi" class="nav-link" onclick="closeMenu()">Servizi</a>
+  <a href="#contatti" class="nav-link" onclick="closeMenu()">Contatti</a>
+  <a href="#galleria" class="nav-link" onclick="closeMenu()">Galleria</a>
+</div>
 
 <!-- SPAZIO SOTTO NAVBAR -->
 <div class="h-20"></div>
@@ -37,16 +52,20 @@
   <app-servizi></app-servizi>
 </section>
 
+<section id="galleria" class="scroll-mt-24">
+  <app-galleria></app-galleria>
+</section>
+
 <section id="contatti" class="scroll-mt-24">
   <app-contatti></app-contatti>
 </section>
 
 <!-- FOOTER -->
-<footer class="bg-sky-900 text-white py-10 px-6">
-  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+<footer class="bg-sky-900 text-white py-12 px-4 sm:px-6">
+  <div class="max-w-6xl mx-auto flex flex-col gap-8 sm:gap-12 md:flex-row items-center justify-between text-center md:text-left">
 
     <!-- Logo -->
-    <div class="flex items-center gap-4">
+    <div class="flex flex-col items-center md:items-start gap-2">
       <!-- <img src="assets/logo-hydroservice.png" alt="Logo HydroService" class="h-10"> -->
       <span class="text-xl font-bold tracking-wide">HydroService</span>
     </div>
@@ -58,7 +77,7 @@
     </div>
 
     <!-- Social -->
-    <div class="space-x-4 text-lg">
+    <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-lg">
       <a href="https://instagram.com/hydroservice" target="_blank" rel="noopener" class="hover:text-sky-300">📷 Instagram</a>
       <a href="https://facebook.com/hydroservice" target="_blank" rel="noopener" class="hover:text-sky-300">📘 Facebook</a>
     </div>

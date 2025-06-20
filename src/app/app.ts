@@ -4,6 +4,7 @@ import { HomeComponent } from './sections/home/home';
 import { InfoComponent } from './sections/info/info';
 import { ServiziComponent } from './sections/servizi/servizi';
 import { ContattiComponent } from './sections/contatti/contatti';
+import { GalleriaComponent } from './sections/galleria/galleria';
 
 @Component({
   selector: 'app-root',
@@ -12,7 +13,8 @@ import { ContattiComponent } from './sections/contatti/contatti';
     HomeComponent,
     InfoComponent,
     ServiziComponent,
-    ContattiComponent
+    ContattiComponent,
+    GalleriaComponent
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.scss']
@@ -20,6 +22,7 @@ import { ContattiComponent } from './sections/contatti/contatti';
 export class AppComponent implements AfterViewInit {
 
   ngAfterViewInit(): void {
+    // Evidenzia il link attivo in base alla sezione visibile
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach(entry => {
@@ -40,5 +43,26 @@ export class AppComponent implements AfterViewInit {
     document.querySelectorAll('section[id]').forEach(section => {
       observer.observe(section);
     });
+
+    // === MENU MOBILE HAMBURGER TOGGLE ===
+    const menuToggle = document.getElementById('menu-toggle');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const menuClose = document.getElementById('menu-close');
+
+    if (menuToggle && mobileMenu && menuClose) {
+      menuToggle.addEventListener('click', () => {
+        mobileMenu.classList.remove('hidden');
+      });
+
+      menuClose.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    }
+
+    // Chiude il menu quando si clicca un link
+    (window as any).closeMenu = () => {
+      const menu = document.getElementById('mobile-menu');
+      if (menu) menu.classList.add('hidden');
+    };
   }
 }
